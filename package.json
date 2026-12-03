@@ -1,0 +1,26 @@
+{
+  "name": "srv-reportes",
+  "version": "1.0.0",
+  "description": "Microservicio Reportes - genera un PDF a partir de datos obtenidos vía HTTPS desde el servicio de gestion",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "reportes",
+    "pdf",
+    "express",
+    "microservicio"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.15.0"
+  }
+}
