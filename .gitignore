@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (NUNCA versionar). Solo se versiona .env.example
+.env
+.env.local
+.env.*.local
+
+# Worktrees locales de cada servicio (no forman parte del contenido del repo)
+servicios/
+
+# Cobertura de pruebas y logs
+coverage/
+*.log
