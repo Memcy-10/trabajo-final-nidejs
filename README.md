@@ -1,5 +1,9 @@
 # Trabajo Final - Backend Node.js con Microservicios
 
+## Servicios desplegados
+
+### [Autenticación](https://autenticacion-qqbe.onrender.com) · [Gestión de personal](https://gestion-i8wa.onrender.com) · [Reportes](https://reportes-9lit.onrender.com)
+
 Backend en **Node.js (>= 20.12) + Express** compuesto por **3 microservicios** que consumirá una app **React Native**:
 
 - **Autenticación** propia: OAuth 2.0 (Google y Facebook) + verificación de correo con **EmailJS**.
