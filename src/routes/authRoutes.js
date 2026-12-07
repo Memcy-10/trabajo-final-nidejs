@@ -22,7 +22,7 @@ router.get('/oauth/resultado', AuthController.oauthResultado);
 
 // --- OAuth 2.0 (Google / Facebook) ---
 router.get('/google', AuthController.iniciarOAuth('google'));
-router.get('/google/callback', AuthController.callbackOAuth('google', { devolverToken: true }));
+router.get('/google/callback', AuthController.callbackOAuth('google'));
 router.get('/facebook', AuthController.iniciarOAuth('facebook'));
 router.get('/facebook/callback', AuthController.callbackOAuth('facebook'));
 

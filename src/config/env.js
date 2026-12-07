@@ -49,10 +49,11 @@ const env = {
   FACEBOOK_APP_SECRET: process.env.FACEBOOK_APP_SECRET || '',
   FACEBOOK_REDIRECT_URI: process.env.FACEBOOK_REDIRECT_URI || '',
 
-  // Redireccion de la app (nunca lleva JWT en la URL, solo ?codigo=)
+  // Redireccion de la app (nunca lleva JWT en la URL, solo ?codigo=).
+  // En local apunta al frontend (Expo) en localhost:8081.
   APP_REDIRECT_URL:
     process.env.APP_REDIRECT_URL ||
-    'http://localhost:3001/api/auth/oauth/resultado',
+    'http://localhost:8081/auth/callback',
 
   // TTLs y limites (en minutos / horas / intentos)
   CODE_TTL_MINUTES: intOr(process.env.CODE_TTL_MINUTES, 15),
