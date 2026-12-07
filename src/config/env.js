@@ -9,6 +9,10 @@ const dotenv = require('dotenv');
 // .env es opcional (en Vercel las variables llegan por el entorno del host).
 dotenv.config({ path: path.resolve(__dirname, '..', '..', '.env') });
 
+const appRedirectConfigurada = (process.env.APP_REDIRECT_URL || '').trim();
+const appRedirectObsoleta =
+  /\/api\/auth\/oauth\/resultado\/?$/i.test(appRedirectConfigurada);
+
 function intOr(valor, defecto) {
   const n = parseInt(valor, 10);
   return Number.isFinite(n) && n > 0 ? n : defecto;
@@ -52,7 +56,9 @@ const env = {
   // Redireccion de la app (nunca lleva JWT en la URL, solo ?codigo=).
   // En local apunta al frontend (Expo) en localhost:8081.
   APP_REDIRECT_URL:
-    process.env.APP_REDIRECT_URL ||
+    (appRedirectConfigurada && !appRedirectObsoleta
+      ? appRedirectConfigurada
+      : '') ||
     'http://localhost:8081/auth/callback',
 
   // TTLs y limites (en minutos / horas / intentos)
