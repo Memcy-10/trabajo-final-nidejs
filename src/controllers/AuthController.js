@@ -138,13 +138,27 @@ const AuthController = {
   },
 
   // GET /api/auth/:proveedor/callback
-  callbackOAuth(proveedor) {
+  // Si devolverToken es true (Google), el login se completa en un solo paso:
+  // el callback responde directamente con el JWT, sin codigo de intercambio.
+  callbackOAuth(proveedor, { devolverToken = false } = {}) {
     return async (req, res) => {
       try {
         const cuenta = await AuthService.procesarCallbackOAuth(proveedor, {
           code: req.query.code,
           state: req.query.state,
         });
+
+        if (devolverToken) {
+          const token = AuthService.generarToken(cuenta);
+          return res.status(200).json({
+            mensaje: 'Inicio de sesion OAuth exitoso.',
+            token,
+            tipo: 'Bearer',
+            expiraEn: env.JWT_EXPIRES_IN,
+            cuenta: cuenta.toPublico(),
+          });
+        }
+
         const codigo = await AuthService.generarCodigoIntercambio(cuenta.id);
         // El JWT NUNCA viaja en la URL: solo el codigo de un solo uso.
         const destino = new URL(env.APP_REDIRECT_URL);
@@ -155,6 +169,12 @@ const AuthController = {
           proveedor,
           error: err.message,
         });
+        if (devolverToken) {
+          return res.status(401).json({
+            error: 'Error de autenticacion OAuth',
+            detalles: [err.message || 'No se pudo completar el login con Google'],
+          });
+        }
         const destino = new URL(env.APP_REDIRECT_URL);
         destino.searchParams.set(
           'error',
